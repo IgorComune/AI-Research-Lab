@@ -18,7 +18,7 @@ The tech-lead creates one directory per objective (`<program>` = short kebab-cas
 1. `/scion-volumes/<shared-dir>/<program>/` when a shared volume is mounted, else
 2. `<workspace>/.team/<program>/` (git-ignored) when agents share the workspace.
 
-```
+```text
 <program>/
 ├── charter.md        # goal, scope, acceptance criteria (lead)
 ├── plan.md           # team, phases, ownership (lead)

@@ -57,6 +57,7 @@ explicitamente o que pode ser usado. O `uv` falta nos containers, e isso afeta o
 experimentos.
 
 **Isolamento.**
+
 - `/workspace` é **compartilhado**: as regras de "quem escreve o quê" no brief foram respeitadas e não houve conflito.
 - `/tmp` é **privado** por container: os protótipos do pesquisador (`/tmp/mcp-proto-r001`) não são visíveis para o coordenador. Para compartilhar artefatos temporários, use `/scion-volumes/scratchpad`.
 - `.scion/` é montado como somente leitura dentro dos agentes.
@@ -64,6 +65,7 @@ experimentos.
 
 **Qualidade.** O coordenador conferiu as principais afirmações direto nos registros
 de pacotes às 21:34:52, e todas bateram:
+
 - `mcp` 2.3.0 (2026-10-02, Python ≥ 3.10)
 - `fastmcp` 4.2.10 (2026-12-15), com 4.0.0 lançado em 2026-08-31
 - `@modelcontextprotocol/server` 2.5.0 (2026-12-08); `sdk` 1.32.2; `inspector` 2.19.0

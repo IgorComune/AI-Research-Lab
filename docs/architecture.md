@@ -8,23 +8,29 @@ messaging, templates and agent lifecycle.
 
 ```mermaid
 flowchart LR
-    U[Human requester] -- objective / approvals --> L
-    subgraph Hub[Scion Hub]
-        T[(Templates + skills)]
-        M[(Conversations / messages)]
+    U["Human requester"]
+    subgraph Hub["Scion Hub"]
+        T[("Templates + skills")]
+        M[("Messages + artifacts")]
     end
-    subgraph Agents[Containerized agents - Claude Code harness]
-        L[tech-lead<br/>orchestrator]
-        A[software-architect]
-        E[software-engineer]
-        Q[qa-engineer]
-        R[code-reviewer]
+    L["tech-lead (orchestrator)"]
+    subgraph Team["Worker agents (one container each)"]
+        direction TB
+        A["software-architect"]
+        E["engineer / game-dev / ml-engineer"]
+        Q["qa-engineer"]
+        R["code-reviewer"]
     end
-    T -. provisions .-> Agents
-    L -- scion start --type --> A & E & Q & R
-    A & E & Q & R -- report ready --> M --> L
-    L -- final report --> U
-    W[(Shared workspace<br/>git repo)] --- Agents
+    W[("Shared workspace (git)")]
+    U -->|"objective, approvals"| L
+    T -.->|provisions| L
+    T -.->|provisions| Team
+    L -->|"scion start --type role"| Team
+    Team -->|"reports"| M
+    M -->|"report ready"| L
+    L -->|"final report"| U
+    Team --- W
+    L --- W
 ```
 
 ## Building blocks
@@ -44,10 +50,10 @@ flowchart LR
 flowchart TD
     I[Intake: charter.md] --> D[Team design: domain → roles → pattern]
     D --> P[plan.md + ownership.md]
-    P -->|>4 workers or cloud/GPU| AP{Requester approval}
+    P -->|"over 4 workers or cloud/GPU"| AP{"Requester approval"}
     AP --> X
-    P --> X[Briefs → start workers]
-    X --> V[QA + code review<br/>≤2 fix rounds]
+    P --> X["Briefs → start workers"]
+    X --> V["QA + code review (max 2 fix rounds)"]
     V --> G[Integrate + quality gate]
     G --> F[final-report.md → requester]
 ```

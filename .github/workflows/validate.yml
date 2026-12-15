@@ -17,8 +17,31 @@ jobs:
         run: python scripts/validate_templates.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v
-      - name: Lint
+      - name: Lint Python
         run: |
           pip install "ruff>=0.8"
           ruff check scripts tests
           ruff format --check scripts tests
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check relative links
+        run: python scripts/check_links.py
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli2@0.17.2 "**/*.md"
+      - name: Render Mermaid diagrams
+        run: |
+          python scripts/extract_mermaid.py build/mermaid
+          echo '{"args":["--no-sandbox"]}' > build/puppeteer.json
+          for f in build/mermaid/*.mmd; do
+            echo "rendering $f"
+            npx --yes @mermaid-js/mermaid-cli@11.4.2 -p build/puppeteer.json -i "$f" -o "${f%.mmd}.svg"
+          done

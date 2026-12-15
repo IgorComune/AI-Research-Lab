@@ -1,4 +1,5 @@
 # QA report: unitconv (unitconv-qa, qa-engineer)
+
 Program: unitconv · Lead: tech-lead-dryrun · Status: DONE · Outcome: all 4 acceptance criteria PASS, 0 blocking defects, 4 non-blocking findings.
 
 Product under test: `/workspace/experiments/002-tech-team-dryrun/unitconv/` (not modified by QA).
@@ -16,6 +17,7 @@ Acceptance tests added: `/workspace/experiments/002-tech-team-dryrun/unitconv/te
 Overall: **all four criteria PASS.**
 
 ## Commands run (exact)
+
 1. `cd unitconv && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -v` → 54 tests, OK.
 2. `PYTHONPATH=src python3 -m unitconv 100 C F` → `212.0 F` rc=0.
 3. Venv install (throwaway, outside /workspace): `python3 -m venv <scratchpad>/uc-venv && <venv>/bin/pip install <scratchpad>/uc-src` → `Successfully installed unitconv-0.1.0`; `<venv>/bin/unitconv 100 C F` → `212.0 F`; `<venv>/bin/python -m unitconv 100 C F` → `212.0 F`.
@@ -50,6 +52,7 @@ No blocking defects.
 | N4 | cosmetic (non-blocking) | Tiny negative results print with a sign-only zero | `unitconv -0.0000000000001 km m` → `-1e-10 m`; `-1e-11 m km` → `-0.0 km` | `0.0`, or `-0.0` consistently | `-0.0 km` appears for values that round to zero. Same root cause as N1. Engineer report already flagged this. |
 
 ## Notes on method and deviations
+
 - Acceptance tests use only the CLI's stdout, stderr and exit code. They use an independent oracle for conversion values, not the package's own `convert` function.
 - Brief said to install into `/tmp/uc-venv`. I followed the intent (throwaway venv outside `/workspace`) but used the session scratchpad directory, and installed from a copy of the project. That keeps `build/` and `*.egg-info` out of the product tree. The in-tree `pip install` would have written those files into `unitconv/`.
 - No product code, README, or other tests were changed. No git commands were run. No commits.
