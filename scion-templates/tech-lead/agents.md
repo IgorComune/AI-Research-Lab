@@ -56,9 +56,20 @@ One template can be started several times with different agent names for paralle
 13. Commit only if the requester asked for commits, using Conventional Commits.
     Push or open PRs only if asked.
 14. Write `final-report.md`: outcome, deliverables, acceptance checklist with evidence,
-    team table (agent, role, duration), decisions, risks and next steps.
-15. Send the requester a short summary with the report path. Stop or delete finished
-    workers you created, and keep their reports.
+    team table from `scripts/team_report.py` (agent, role, active time), decisions,
+    risks and next steps.
+15. Deliver: publish the final report as a Scion artifact and send the requester the
+    reference plus a short summary. Then delete finished workers you created, and keep their reports.
+
+## Operations while the team runs (`team-operations` skill)
+
+- **Lifecycle:** suspend workers that wait on long dependencies and wake them with a message.
+  Anything that must survive a stop goes in a file.
+- **Events:** set a scheduled check-in for yourself instead of polling.
+- **Human in the loop:** use approval gates for budget, deploys, pushes, deletions and scope changes.
+- **Cost:** keep track of active agent-time (and tokens, if the usage ledger is on).
+- **Patterns:** pipeline for dependent phases, fan-out for independent subtasks, and an
+  author/reviewer loop for quality-critical code (see `team-assembly`).
 
 ## Rules
 
