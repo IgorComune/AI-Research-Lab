@@ -25,7 +25,7 @@ the work and delivers a verified result.
 - ⚙️ **Operations tested for real:** agent lifecycle (suspend/resume/reincarnate), scheduled events, a human-in-the-loop approval gate, cost and observability reporting, and artifact delivery.
 - 🔀 **Orchestration patterns measured:** pipeline, fan-out/fan-in (about 1.8× wall-time speedup) and author/reviewer.
 - 🔬 **Experiment-driven:** every capability is tested in a dated experiment with hypotheses, timeline, evidence and lessons learned.
-- ✅ **Engineering hygiene:** template validator, unit tests, lint, and GitHub Actions CI. Architecture Decision Records document the reasoning.
+- ✅ **Engineering hygiene:** template validator, unit tests, Python and Markdown lint, link checks, and Mermaid rendering checks in GitHub Actions CI. Architecture Decision Records document the reasoning.
 
 ## Skills and topics practiced
 
@@ -60,23 +60,29 @@ Details: [docs/architecture.md](docs/architecture.md).
 
 ## Repository layout
 
-```
+```text
 .
-├── scion-templates/        # Scion agent templates (one per role)
-│   ├── tech-lead/          #   orchestrator: the only agent a human starts
-│   ├── software-architect/ ├── software-engineer/ ├── game-developer/
-│   ├── ml-engineer/        ├── qa-engineer/       ├── code-reviewer/
-│   └── devops-engineer/    ├── researcher/        └── technical-writer/
-├── skills/                 # Canonical skills (copied into templates)
-│   ├── team-assembly/      #   objective → domain → roles → pattern → plan
-│   ├── handoff-protocol/   #   briefs, reports, program directory
-│   ├── team-operations/    #   lifecycle, events, human-in-the-loop, cost, delivery
-│   ├── engineering-standards/  # definition of done, git, testing, security
-│   └── language-playbooks/ #   Python, Rust, C++, C#, Godot/Unity/Unreal/Bevy, AI/ML
-├── experiments/            # Dated experiments with plan, results and lessons
-├── docs/                   # Architecture, ADRs, roadmap, Scion field notes
-├── scripts/                # sync-skills, sync-templates, validator, team_report (observability)
-└── tests/                  # Unit tests for the validator and the team report
+├── scion-templates/            # Scion agent templates, one per role
+│   ├── tech-lead/              #   orchestrator: the only agent a human starts
+│   ├── software-architect/
+│   ├── software-engineer/
+│   ├── game-developer/
+│   ├── ml-engineer/
+│   ├── qa-engineer/
+│   ├── code-reviewer/
+│   ├── devops-engineer/
+│   ├── researcher/
+│   └── technical-writer/
+├── skills/                     # Canonical skills, copied into templates
+│   ├── team-assembly/          #   objective → domain → roles → pattern → plan
+│   ├── team-operations/        #   lifecycle, events, human-in-the-loop, cost, delivery
+│   ├── handoff-protocol/       #   briefs, reports, program directory
+│   ├── engineering-standards/  #   definition of done, git, testing, security
+│   └── language-playbooks/     #   Python, Rust, C++, C#, game engines, AI/ML
+├── experiments/                # Dated experiments with evidence and lessons
+├── docs/                       # Architecture, ADRs, roadmap, Scion field notes
+├── scripts/                    # Skill/template sync, validator, team report
+└── tests/                      # Unit tests (validator, team report)
 ```
 
 ## Quick start
@@ -109,7 +115,6 @@ Example objectives the team is designed for:
 |---|---|---|
 | [001](experiments/001-scion-baseline/report.md) | **Multi-agent baseline:** an agent spawns a researcher agent, they exchange messages and files, and the coordinator verifies and consolidates | ✅ All core hypotheses confirmed. The researcher finished in about 2 min |
 | [002](experiments/002-tech-team-dryrun/README.md) | **Tech-team dry run:** `tech-lead` receives an objective and autonomously staffs and runs its own team | ✅ Delivered a tested Python CLI in about 5 min with 2 workers. 54 tests pass and all acceptance criteria are met |
-
 | [003](experiments/003-scion-operations/README.md) | **Operations:** lifecycle, scheduled events, human-in-the-loop, cost/observability, delivery | ✅ Suspend/resume keeps memory and stop/resume resets it. A scheduled event woke a suspended agent. The human approval gate was honored. Fallbacks are documented for disabled hub features |
 | [004](experiments/004-orchestration-patterns/README.md) | **Orchestration patterns:** pipeline vs fan-out vs author/reviewer | ✅ Fan-out of 2 researchers took 1m11s of wall time for 2m05s of agent work (about 1.8×). Includes A2A and OpenTelemetry research briefs |
 

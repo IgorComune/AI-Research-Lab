@@ -1,4 +1,5 @@
 # Decisions
+
 - D1 (lead): Implement the 5 length units actually listed (m, ft, in, km, mi); the "6" in the objective is treated as a typo. Flagged to requester in final report.
 - D2 (lead): Use `unittest` (pytest unavailable in container); tests must also be pytest-compatible.
 - D3 (lead): Output = `f"{round(result, 10)!r} {to_unit}"` style, i.e. str of float rounded to 10 decimal places; `100 C F` → `212.0 F`.

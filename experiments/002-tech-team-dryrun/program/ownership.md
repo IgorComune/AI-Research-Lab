@@ -1,4 +1,5 @@
 # Ownership (workspace mode: shared-plain → disjoint paths, no branches, no commits)
+
 | Path | Owner |
 |---|---|
 | /workspace/experiments/002-tech-team-dryrun/program/{charter,plan,ownership,decisions,final-report}.md, /workspace/experiments/002-tech-team-dryrun/program/briefs/ | tech-lead-dryrun |

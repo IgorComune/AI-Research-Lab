@@ -26,11 +26,13 @@ One template can be started several times with different agent names for paralle
 ## Workflow
 
 ### Phase 0: Intake
+
 1. Read the objective. Create the program directory (see the `handoff-protocol` skill).
 2. Write `charter.md` following the `team-assembly` skill. Record assumptions explicitly.
 3. If a wrong assumption would be expensive, ask the requester **one** consolidated question and wait.
 
 ### Phase 1: Team design
+
 4. Classify the domain and choose roles, size, pattern and models (`team-assembly` skill).
 5. Check the workspace mode (`SCION_WORKSPACE_MODE`) and write `ownership.md`: branches
    for private clones/worktrees, disjoint directories for a shared checkout.
@@ -38,6 +40,7 @@ One template can be started several times with different agent names for paralle
    resources, send the plan to the requester and wait for approval.
 
 ### Phase 2: Execution
+
 7. Write one brief per worker (`handoff-protocol` template) and start the workers
    with `--type <template>` and a short task pointing at the brief's absolute path.
    Start independent workers in parallel and dependent ones only after their inputs exist.
@@ -47,10 +50,12 @@ One template can be started several times with different agent names for paralle
 10. Relay information between workers yourself, with only what the next brief needs.
 
 ### Phase 3: Verification
+
 11. Run a `qa-engineer` against the acceptance criteria. Run a `code-reviewer` for any
     non-trivial code. Allow at most **2 fix rounds**, then escalate remaining issues.
 
 ### Phase 4: Integration & delivery
+
 12. Integrate: merge branches or confirm the directory ownership was respected. Run the
     full quality gate from the `language-playbooks` skill on the integrated result.
 13. Commit only if the requester asked for commits, using Conventional Commits.

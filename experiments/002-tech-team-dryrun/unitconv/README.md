@@ -18,11 +18,11 @@ PYTHONPATH=src python3 -m unitconv 100 C F
 
 ## Usage
 
-```
+```text
 python -m unitconv <value> <from> <to>
 ```
 
-```
+```console
 $ python -m unitconv 100 C F
 212.0 F
 $ python -m unitconv -40 C F

@@ -1,0 +1,15 @@
+{
+  // Markdown style rules for docs, templates and experiment records.
+  "config": {
+    "default": true,
+    "MD013": false, // line length: prose and tables are not wrapped
+    "MD024": false, // repeated headings are normal in reports
+    "MD029": false, // ordered lists may continue numbering across headings
+    "MD033": false, // inline HTML
+    "MD034": false, // bare URLs render as links on GitHub
+    "MD036": false, // bold lines used as labels
+    "MD041": false, // first line need not be a heading (SKILL.md front matter)
+    "MD060": false
+  },
+  "ignores": ["**/node_modules/**", "scion-templates/*/skills/**"]
+}

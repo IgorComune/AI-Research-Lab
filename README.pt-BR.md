@@ -1,5 +1,11 @@
 # AI Research Lab: Orquestração Multiagente com Google Cloud Scion
 
+[![validate](https://github.com/IgorComune/AI-Research-Lab/actions/workflows/validate.yml/badge.svg)](https://github.com/IgorComune/AI-Research-Lab/actions/workflows/validate.yml)
+![Scion](https://img.shields.io/badge/orchestration-Google%20Cloud%20Scion-4285F4)
+![Harness](https://img.shields.io/badge/harness-Claude%20Code-D97757)
+![Python](https://img.shields.io/badge/python-3.13-3776AB)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 > 🇺🇸 [Read in English](README.md)
 
 Laboratório prático onde estudo **engenharia de IA agêntica**. Orquestro times de agentes
@@ -43,7 +49,7 @@ scion start meu-lead --type tech-lead --harness claude \
 
 | # | Experimento | Resultado |
 |---|---|---|
-| [001](experiments/001-scion-baseline/report.md) | Baseline multiagente: um agente cria outro, eles trocam mensagens e arquivos | ✅ |
+| [001](experiments/001-scion-baseline/report.md) | Baseline multiagente: um agente cria outro, eles trocam mensagens e arquivos | ✅ Todas as hipóteses principais confirmadas. O pesquisador terminou em cerca de 2 min |
 | [002](experiments/002-tech-team-dryrun/README.md) | Time de TI: o `tech-lead` monta e coordena o próprio time | ✅ CLI entregue em cerca de 5 min, com 54 testes |
 | [003](experiments/003-scion-operations/README.md) | Operação: ciclo de vida, eventos, humano no circuito, custo e entrega | ✅ Suspender mantém a memória e parar apaga. Alternativas documentadas para recursos desligados no hub |
 | [004](experiments/004-orchestration-patterns/README.md) | Padrões de orquestração: pipeline, fan-out e autor/revisor | ✅ Fan-out cerca de 1,8× mais rápido. Inclui pesquisas sobre A2A e OpenTelemetry |
