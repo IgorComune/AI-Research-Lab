@@ -32,8 +32,25 @@ broker, Docker runtime). These are notes from experiments, not official document
 - Scion messaging is hub-centric and proprietary. It is not A2A or MCP. MCP connects agents
   to tools, and A2A is an open agent-to-agent protocol (roadmap item 011).
 
+## Lifecycle (experiment 003)
+
+- `suspend` → `resume` (or a message with `--wake`) **keeps the harness session**: the agent
+  remembered a codeword held only in its context.
+- `stop` → `resume` starts a **fresh session**: the same agent no longer knew the codeword.
+- `reincarnate` replaces an agent with a new generation (same identity) and seeds it with a
+  handoff file. Without a handoff, the new generation starts blind, which happened to the coordinator of this lab.
+
+## Events and approvals
+
+- `scion schedule create --in 1m --wake --message ...` fired on time and resumed a suspended agent.
+- Several features are **hub experiments** and may be off: `trigger`/webhooks, decision cards
+  (`web.decisions`), command approvals (`hub.command_requests`), the usage ledger. On this Hub they were
+  off, so the lab uses fallbacks: recurring schedules, a chat approval gate, and the active-time proxy.
+
 ## Observability
 
 - `scion look <agent>` shows the agent's terminal. It is the fastest way to debug a stalled agent.
-- `scion usage` needs the hub's usage ledger experiment enabled. Without it, cost is only
-  measurable as wall-clock time.
+- `scion usage` needs the hub's usage ledger experiment enabled. Without it, cost is measured
+  as active agent-time with `scripts/team_report.py`.
+- For tokens/USD per agent, the next step is Claude Code's OpenTelemetry export (experiment 004 findings).
+- Scion messaging is not A2A. A2A v1.0 is better suited as an **edge gateway** to agents outside Scion.

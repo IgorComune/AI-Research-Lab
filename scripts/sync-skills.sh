@@ -8,7 +8,7 @@ SKILLS="$ROOT/skills"
 TEMPLATES="$ROOT/scion-templates"
 
 WORKER_SKILLS="handoff-protocol engineering-standards language-playbooks"
-LEAD_SKILLS="team-assembly $WORKER_SKILLS"
+LEAD_SKILLS="team-assembly team-operations $WORKER_SKILLS"
 
 for tpl in "$TEMPLATES"/*/; do
   name="$(basename "$tpl")"

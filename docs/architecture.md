@@ -52,6 +52,16 @@ flowchart TD
     G --> F[final-report.md → requester]
 ```
 
+## Operations layer
+
+| Concern | Mechanism | Evidence |
+|---|---|---|
+| Lifecycle | suspend/resume keeps the session, stop/resume resets it, reincarnate uses a handoff file | [003](../experiments/003-scion-operations/README.md) |
+| Events | `scion schedule` (one-shot and recurring) with `--wake` | 003 |
+| Human in the loop | Approval gates before spending, deploys, pushes and deletions | 003, [ADR 0004](decisions/0004-fallbacks-for-disabled-hub-experiments.md) |
+| Cost and observability | `scripts/team_report.py` (active agent-time), `scion look`; OTel export planned | 003, [004](../experiments/004-orchestration-patterns/README.md) |
+| Delivery | Scion artifacts for reports; branch → PR → CI → merge for code | 003 |
+
 ## Design principles
 
 1. **One orchestrator, many specialists.** The lead integrates, and each path has a single writer.

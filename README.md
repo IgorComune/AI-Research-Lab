@@ -21,7 +21,9 @@ the work and delivers a verified result.
 ## Highlights
 
 - 🤖 **Autonomous team assembly:** an orchestrator agent classifies the objective, picks roles, writes briefs and launches worker agents in containers. No human steps are required.
-- 🧩 **10 role templates + 4 reusable skills:** architect, software engineer, game developer, ML engineer, QA, code reviewer, DevOps, researcher, technical writer. Domain knowledge is packaged as [agentskills.io](https://agentskills.io)-style skills.
+- 🧩 **10 role templates + 5 reusable skills:** architect, software engineer, game developer, ML engineer, QA, code reviewer, DevOps, researcher, technical writer. Domain knowledge is packaged as [agentskills.io](https://agentskills.io)-style skills.
+- ⚙️ **Operations tested for real:** agent lifecycle (suspend/resume/reincarnate), scheduled events, a human-in-the-loop approval gate, cost and observability reporting, and artifact delivery.
+- 🔀 **Orchestration patterns measured:** pipeline, fan-out/fan-in (about 1.8× wall-time speedup) and author/reviewer.
 - 🔬 **Experiment-driven:** every capability is tested in a dated experiment with hypotheses, timeline, evidence and lessons learned.
 - ✅ **Engineering hygiene:** template validator, unit tests, lint, and GitHub Actions CI. Architecture Decision Records document the reasoning.
 
@@ -30,7 +32,8 @@ the work and delivers a verified result.
 `Generative AI` · `LLM agents` · `Agentic workflows` · `Multi-agent orchestration` ·
 `Orchestrator–worker pattern` · `Agent harness engineering (Claude Code)` ·
 `Prompt & context engineering` · `Agent skills` · `Model Context Protocol (MCP)` ·
-`Agent-to-agent communication` · `Human-in-the-loop` · `Containerized agents (Docker)` ·
+`Agent-to-agent communication (A2A)` · `Human-in-the-loop` · `Agent lifecycle management` ·
+`Event-driven agents` · `LLM observability (OpenTelemetry)` · `Cost tracking` · `Containerized agents (Docker)` ·
 `Google Cloud` · `Evaluation & verification of agent output` · `Python` · `CI/CD`
 
 ## How it works
@@ -50,7 +53,8 @@ flowchart LR
 2. **Team design:** it classifies the domain (library/service, systems, game, AI/ML, research, infra), then picks 2-4 roles and a workflow pattern (pipeline, fan-out, author/reviewer, spike-first).
 3. **Execution:** it writes self-contained briefs, starts agents with `scion start --type <role>`, and waits on events.
 4. **Verification:** QA checks each acceptance criterion, and a reviewer reviews the code. There are at most 2 fix rounds.
-5. **Delivery:** the lead integrates, runs the quality gate, and writes a final report with evidence.
+5. **Delivery:** the lead integrates, runs the quality gate, writes a final report with evidence and an active-time table, and publishes it as a Scion artifact.
+6. **Operations throughout:** it suspends waiting workers, sets scheduled check-ins instead of polling, and asks a human before spending, deploying or pushing.
 
 Details: [docs/architecture.md](docs/architecture.md).
 
@@ -66,12 +70,13 @@ Details: [docs/architecture.md](docs/architecture.md).
 ├── skills/                 # Canonical skills (copied into templates)
 │   ├── team-assembly/      #   objective → domain → roles → pattern → plan
 │   ├── handoff-protocol/   #   briefs, reports, program directory
+│   ├── team-operations/    #   lifecycle, events, human-in-the-loop, cost, delivery
 │   ├── engineering-standards/  # definition of done, git, testing, security
 │   └── language-playbooks/ #   Python, Rust, C++, C#, Godot/Unity/Unreal/Bevy, AI/ML
 ├── experiments/            # Dated experiments with plan, results and lessons
 ├── docs/                   # Architecture, ADRs, roadmap, Scion field notes
-├── scripts/                # sync-skills, sync-templates, validator
-└── tests/                  # Validator unit tests
+├── scripts/                # sync-skills, sync-templates, validator, team_report (observability)
+└── tests/                  # Unit tests for the validator and the team report
 ```
 
 ## Quick start
@@ -105,8 +110,11 @@ Example objectives the team is designed for:
 | [001](experiments/001-scion-baseline/report.md) | **Multi-agent baseline:** an agent spawns a researcher agent, they exchange messages and files, and the coordinator verifies and consolidates | ✅ All core hypotheses confirmed. The researcher finished in about 2 min |
 | [002](experiments/002-tech-team-dryrun/README.md) | **Tech-team dry run:** `tech-lead` receives an objective and autonomously staffs and runs its own team | ✅ Delivered a tested Python CLI in about 5 min with 2 workers. 54 tests pass and all acceptance criteria are met |
 
-See the [roadmap](docs/roadmap.md) for upcoming experiments: MCP agents, workspace isolation,
-orchestration patterns, resilience, event-driven agents, cost tracking, and A2A.
+| [003](experiments/003-scion-operations/README.md) | **Operations:** lifecycle, scheduled events, human-in-the-loop, cost/observability, delivery | ✅ Suspend/resume keeps memory and stop/resume resets it. A scheduled event woke a suspended agent. The human approval gate was honored. Fallbacks are documented for disabled hub features |
+| [004](experiments/004-orchestration-patterns/README.md) | **Orchestration patterns:** pipeline vs fan-out vs author/reviewer | ✅ Fan-out of 2 researchers took 1m11s of wall time for 2m05s of agent work (about 1.8×). Includes A2A and OpenTelemetry research briefs |
+
+See the [roadmap](docs/roadmap.md) for upcoming experiments: MCP agent, workspace isolation,
+token-level cost with OpenTelemetry, webhooks, and an A2A edge gateway.
 
 ## What I'm learning
 
@@ -115,6 +123,8 @@ Key takeaways so far are in [docs/scion-notes.md](docs/scion-notes.md), for exam
 - File-based handoffs (briefs/reports) are more robust than long messages between agents.
 - Verification must be explicit. The orchestrator re-checks worker claims against primary sources.
 - Small configuration details (such as a pinned model alias) can stall an autonomous team, so every template needs a real smoke test.
+- An agent's context is not durable: suspend keeps it, stop wipes it. Anything important goes into files and handoffs.
+- Parallel fan-out is cheap to start, and the coordinator's verification becomes the bottleneck.
 
 ## License
 
