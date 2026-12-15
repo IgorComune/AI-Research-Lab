@@ -1,0 +1,4 @@
+schema_version: "1"
+description: "ML engineer: data pipelines, training, LLM/agent applications, evaluation and model serving"
+agent_instructions: agents.md
+message_mode: tree

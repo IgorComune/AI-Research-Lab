@@ -1,0 +1,4 @@
+schema_version: "1"
+description: "QA engineer: test strategy, integration/e2e tests and acceptance verification against the charter"
+agent_instructions: agents.md
+message_mode: tree

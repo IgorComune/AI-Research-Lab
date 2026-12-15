@@ -1,0 +1,4 @@
+schema_version: "1"
+description: "Game developer: gameplay systems, engine integration (Godot/Unity/Unreal/Bevy) and game design docs"
+agent_instructions: agents.md
+message_mode: tree

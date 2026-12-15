@@ -1,0 +1,4 @@
+schema_version: "1"
+description: "Software architect: designs components, interfaces, data flow and technology choices; records ADRs"
+agent_instructions: agents.md
+message_mode: tree

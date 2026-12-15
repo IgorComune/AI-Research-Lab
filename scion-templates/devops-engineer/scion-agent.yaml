@@ -1,0 +1,4 @@
+schema_version: "1"
+description: "DevOps engineer: build systems, CI/CD, containers, cloud deployment and release automation"
+agent_instructions: agents.md
+message_mode: tree
