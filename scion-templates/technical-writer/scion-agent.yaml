@@ -1,0 +1,4 @@
+schema_version: "1"
+description: "Technical writer: README, user and developer documentation, tutorials and changelogs"
+agent_instructions: agents.md
+message_mode: tree

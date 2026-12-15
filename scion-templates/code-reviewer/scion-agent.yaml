@@ -1,0 +1,4 @@
+schema_version: "1"
+description: "Code reviewer: independent review for correctness, security, performance and maintainability"
+agent_instructions: agents.md
+message_mode: tree

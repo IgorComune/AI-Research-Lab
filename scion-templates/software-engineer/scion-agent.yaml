@@ -1,0 +1,4 @@
+schema_version: "1"
+description: "Software engineer: implements features with tests in Python, Rust, C++ or C#"
+agent_instructions: agents.md
+message_mode: tree

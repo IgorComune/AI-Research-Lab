@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Scion: local project metadata and per-agent state (managed by the Hub)
+.scion/
+# Team program directories (briefs/reports when agents share the workspace)
+.team/

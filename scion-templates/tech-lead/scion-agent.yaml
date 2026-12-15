@@ -1,0 +1,4 @@
+schema_version: "1"
+description: "Tech lead / orchestrator: turns a technology objective into a staffed agent team, runs the workflow, integrates and reports"
+agent_instructions: agents.md
+message_mode: tree
